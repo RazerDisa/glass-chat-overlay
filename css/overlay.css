@@ -1,0 +1,320 @@
+/*
+ * Glass Chat — оверлей.
+ * Все размеры в em: корневой размер шрифта пересчитывается под размер источника,
+ * поэтому шрифт, окошки, аватарки и отступы масштабируются вместе.
+ */
+
+:root {
+  --font: "Manrope", system-ui, "Segoe UI", Roboto, sans-serif;
+  --tint-rgb: 255, 255, 255;
+  --glass-a: .16;
+  --glass-dark: .25;
+  --radius: 1.125em;
+  --gap: .625em;
+
+  /* Цвета ролей (r, g, b) */
+  --role-broadcaster: 255, 77, 109;
+  --role-moderator: 46, 229, 157;
+  --role-vip: 224, 93, 255;
+  --role-subscriber: 140, 123, 255;
+  --role-viewer: 200, 214, 230;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+}
+
+body {
+  font-family: var(--font);
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---------- Контейнер ---------- */
+
+.chat {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: .5em .7em;
+  overflow: hidden;
+}
+
+.dir-down .chat { justify-content: flex-start; }
+
+.fade-edge .chat {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 2.2em, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 2.2em, #000 100%);
+}
+.fade-edge.dir-down .chat {
+  -webkit-mask-image: linear-gradient(to top, transparent 0, #000 2.2em, #000 100%);
+  mask-image: linear-gradient(to top, transparent 0, #000 2.2em, #000 100%);
+}
+
+/* ---------- Сообщение ---------- */
+
+.msg {
+  display: flow-root;      /* margin карточки входит в высоту — для плавного раскрытия */
+  flex-shrink: 0;
+  --role: var(--role-viewer);
+}
+
+.msg.role-broadcaster { --role: var(--role-broadcaster); }
+.msg.role-moderator { --role: var(--role-moderator); }
+.msg.role-vip { --role: var(--role-vip); }
+.msg.role-subscriber { --role: var(--role-subscriber); }
+
+.card {
+  display: flex;
+  align-items: flex-start;
+  gap: .6em;
+  margin: calc(var(--gap) / 2) 0;
+  transform-origin: left center;
+  will-change: transform, opacity;
+}
+
+.align-right .card {
+  flex-direction: row-reverse;
+  transform-origin: right center;
+}
+
+/* ---------- Аватар ---------- */
+
+.avatar {
+  position: relative;
+  flex: 0 0 auto;
+  width: 2.75em;
+  height: 2.75em;
+  border-radius: 50%;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255, 255, 255, .55), transparent 55%),
+    linear-gradient(140deg, var(--name), rgba(var(--role), .55));
+  border: .1em solid rgba(255, 255, 255, .55);
+  box-shadow:
+    0 0 0 .12em rgba(var(--role), .45),
+    0 .35em 1em rgba(0, 0, 0, .35),
+    inset 0 .1em .3em rgba(255, 255, 255, .45);
+}
+
+.no-glow .avatar {
+  box-shadow: 0 .35em 1em rgba(0, 0, 0, .35), inset 0 .1em .3em rgba(255, 255, 255, .45);
+}
+
+.avatar .initials {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 1.15em;
+  color: #fff;
+  text-shadow: 0 .06em .2em rgba(0, 0, 0, .45);
+}
+
+.avatar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.12);
+  transition: opacity .5s ease, transform .6s cubic-bezier(.16, 1, .3, 1);
+}
+.avatar img.loaded { opacity: 1; transform: scale(1); }
+
+/* Блик стекла на аватарке */
+.avatar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(160deg, rgba(255, 255, 255, .45) 0%, rgba(255, 255, 255, 0) 45%);
+  pointer-events: none;
+}
+.no-shine .avatar::after { display: none; }
+
+.no-avatars .avatar { display: none; }
+
+/* ---------- Пузырь со стеклом ---------- */
+
+.bubble {
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+  padding: .55em .85em .65em;
+  border-radius: var(--radius);
+  border-top-left-radius: calc(var(--radius) * .3);
+  isolation: isolate;
+  background:
+    linear-gradient(135deg,
+      rgba(var(--tint-rgb), calc(var(--glass-a) * 1.7)) 0%,
+      rgba(var(--tint-rgb), var(--glass-a)) 40%,
+      rgba(var(--tint-rgb), calc(var(--glass-a) * .55)) 100%),
+    rgba(10, 12, 24, var(--glass-dark));
+  border: 1px solid rgba(255, 255, 255, .28);
+  box-shadow:
+    0 .5em 1.6em rgba(0, 0, 0, .28),
+    0 .1em .3em rgba(0, 0, 0, .18),
+    inset 0 1px 0 rgba(255, 255, 255, .55),
+    inset 0 -1px 0 rgba(255, 255, 255, .1);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
+}
+
+.align-right .bubble {
+  border-top-left-radius: var(--radius);
+  border-top-right-radius: calc(var(--radius) * .3);
+}
+
+/* Цветное свечение роли по краю */
+.bubble::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgba(var(--role), .32), transparent 55%);
+  pointer-events: none;
+}
+.align-right .bubble::before {
+  background: radial-gradient(120% 140% at 100% 0%, rgba(var(--role), .32), transparent 55%);
+}
+.no-glow .bubble::before { display: none; }
+
+/* Глянцевый блик сверху */
+.bubble::after {
+  content: "";
+  position: absolute;
+  left: 1px;
+  right: 1px;
+  top: 1px;
+  height: 55%;
+  z-index: -1;
+  border-radius: inherit;
+  border-bottom-left-radius: 50% 18%;
+  border-bottom-right-radius: 50% 18%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .2), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+.no-shine .bubble::after { display: none; }
+
+/* ---------- Шапка: ник и роль ---------- */
+
+.head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .15em .45em;
+  margin-bottom: .2em;
+  line-height: 1.25;
+}
+
+.name {
+  font-weight: 700;
+  font-size: .95em;
+  color: var(--name);
+  text-shadow: 0 .06em .18em rgba(0, 0, 0, .55); /* для старых версий OBS без color-mix */
+  text-shadow: 0 0 .9em color-mix(in srgb, var(--name) 45%, transparent), 0 .06em .18em rgba(0, 0, 0, .55);
+}
+.no-name-color .name { color: #fff; text-shadow: 0 .06em .18em rgba(0, 0, 0, .55); }
+
+.role {
+  display: inline-flex;
+  align-items: center;
+  padding: .18em .6em .2em;
+  border-radius: 999px;
+  font-size: .62em;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: rgb(var(--role));
+  color: color-mix(in srgb, rgb(var(--role)) 55%, #fff);
+  background: linear-gradient(135deg, rgba(var(--role), .32), rgba(var(--role), .12));
+  border: 1px solid rgba(var(--role), .55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 0 .8em rgba(var(--role), .25);
+  white-space: nowrap;
+}
+
+.no-role .role,
+.no-viewer-role .role-viewer .role { display: none; }
+
+.time {
+  display: none;
+  margin-left: auto;
+  font-size: .62em;
+  font-weight: 600;
+  opacity: .55;
+}
+.show-time .time { display: inline; }
+
+/* ---------- Текст ---------- */
+
+.text {
+  font-size: 1em;
+  font-weight: 500;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  color: rgba(255, 255, 255, .96);
+  text-shadow: 0 .06em .2em rgba(0, 0, 0, .55);
+}
+.no-text-shadow .text,
+.no-text-shadow .name { text-shadow: none; }
+
+.is-action .text { font-style: italic; color: var(--name); }
+
+.emote {
+  height: 1.75em;
+  width: auto;
+  margin: -.3em .05em;
+  vertical-align: middle;
+}
+.text.emote-only .emote {
+  height: 2.6em;
+  margin: .05em .1em;
+}
+
+.link {
+  color: #9fd4ff;
+  text-decoration: underline;
+  text-decoration-color: rgba(159, 212, 255, .45);
+}
+
+/* ---------- Статус подключения ---------- */
+
+.status {
+  position: fixed;
+  left: 50%;
+  top: .8em;
+  transform: translate(-50%, -150%);
+  padding: .45em 1em;
+  border-radius: 999px;
+  font: 600 .8em/1.2 var(--font);
+  color: #fff;
+  white-space: nowrap;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, .08)), rgba(10, 12, 24, .45);
+  border: 1px solid rgba(255, 255, 255, .3);
+  box-shadow: 0 .4em 1.2em rgba(0, 0, 0, .3), inset 0 1px 0 rgba(255, 255, 255, .5);
+  opacity: 0;
+  transition: opacity .4s ease, transform .5s cubic-bezier(.16, 1, .3, 1);
+  pointer-events: none;
+}
+.status.visible { opacity: 1; transform: translate(-50%, 0); }
+.status[data-kind="ok"]::before { content: "● "; color: #2ee59d; }
+.status[data-kind="warn"]::before { content: "● "; color: #ffb648; }
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar img, .status { transition: none; }
+}

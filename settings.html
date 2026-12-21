@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glass Chat — настройки</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/settings.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"></span>
+      <div>
+        <h1>Glass Chat</h1>
+        <p>Панель настроек оверлея</p>
+      </div>
+    </div>
+    <span id="saved" class="saved">Сохранено</span>
+  </header>
+
+  <main class="layout">
+    <section class="panel preview-panel">
+      <div class="panel-head">
+        <h2>Превью</h2>
+        <div class="seg" id="previewBg" role="group" aria-label="Фон превью">
+          <button type="button" data-bg="game" class="active">Игра</button>
+          <button type="button" data-bg="dark">Тёмный</button>
+          <button type="button" data-bg="light">Светлый</button>
+        </div>
+      </div>
+      <div class="preview-stage" id="stage" data-bg="game">
+        <div class="preview-frame" id="previewFrame">
+          <iframe id="preview" title="Превью оверлея" src="index.html?demo=1&amp;preview=1"></iframe>
+          <span class="size-badge" id="sizeBadge"></span>
+        </div>
+      </div>
+      <p class="hint">Потяните за правый нижний угол превью — увидите, как оверлей подстраивается под размер источника.</p>
+      <div class="actions">
+        <button type="button" class="btn primary" id="testBtn">Тестовое сообщение</button>
+        <button type="button" class="btn" id="clearBtn">Очистить чат</button>
+      </div>
+    </section>
+
+    <section class="controls" id="controls"></section>
+  </main>
+
+  <section class="panel links">
+    <h2>Ссылки для OBS</h2>
+    <div class="link-row">
+      <label for="liveUrl">Живая ссылка <span class="tag">рекомендуется</span></label>
+      <p class="hint">Настройки подтягиваются из этой панели и меняются на лету. Работает, когда панель открыта в OBS как док (Docks → Custom Browser Docks).</p>
+      <div class="copy">
+        <input id="liveUrl" readonly>
+        <button type="button" class="btn" data-copy="liveUrl">Копировать</button>
+      </div>
+    </div>
+    <div class="link-row">
+      <label for="fullUrl">Ссылка со всеми настройками</label>
+      <p class="hint">Все настройки зашиты в ссылку. Подходит, если панель открыта в обычном браузере. После изменений скопируйте ссылку заново.</p>
+      <div class="copy">
+        <input id="fullUrl" readonly>
+        <button type="button" class="btn" data-copy="fullUrl">Копировать</button>
+      </div>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn danger" id="resetBtn">Сбросить все настройки</button>
+    </div>
+  </section>
+
+  <footer class="footer">Glass Chat · оверлей чата Twitch для OBS</footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/settings.js"></script>
+</body>
+</html>
