@@ -32,7 +32,6 @@
     // Зритель
     showAvatars: true,
     showRole: true,
-    showViewerRole: true,
     useNameColor: true,
     roleGlow: true,
 
@@ -48,15 +47,47 @@
     thirdPartyEmotes: true, // 7TV, BTTV, FFZ
     hideCommands: true,
     hideLinks: false,
-    ignoredUsers: 'nightbot, streamelements, moobot, streamlabs, fossabot, wizebot',
 
-    // Подписи ролей
+    // Общий чат (Shared Chat) и боты
+    onlyOwnChat: true,      // в общем чате показывать только сообщения с канала стримера
+    hideBots: true,         // скрывать известных ботов (список KNOWN_BOTS)
+    hideBotSuffix: true,    // скрывать ники, оканчивающиеся на «bot»
+    ignoredUsers: '',       // свои ники через запятую
+
+    // Отображение ролей: подпись, цвет, показывать ли плашку
     labelBroadcaster: 'Стример',
+    colorBroadcaster: '#ff4d6d',
+    showBroadcaster: true,
     labelModerator: 'Модератор',
+    colorModerator: '#2ee59d',
+    showModerator: true,
     labelVip: 'VIP',
+    colorVip: '#e05dff',
+    showVip: true,
     labelSubscriber: 'Подписчик',
+    colorSubscriber: '#8c7bff',
+    showSubscriber: true,
     labelViewer: 'Зритель',
+    colorViewer: '#c8d6e6',
+    showViewer: true,
+
+    // Свои роли для конкретных зрителей: «ник = Подпись = #цвет», по одному на строку
+    customRoles: '',
   };
+
+  // Известные боты Twitch (логины в нижнем регистре)
+  const KNOWN_BOTS = [
+    'nightbot', 'streamelements', 'streamlabs', 'moobot', 'fossabot', 'wizebot', 'deepbot',
+    'phantombot', 'botisimo', 'coebot', 'ankhbot', 'vivbot', 'sery_bot', 'botrixoficial',
+    'kofistreambot', 'creatisbot', 'own3d', 'soundalerts', 'streamlootsbot', 'blerp',
+    'pokemoncommunitygame', 'frostytoolsdotcom', 'commanderroot', 'stay_hydrated_bot',
+    'songlistbot', 'buttsbot', 'dixperbot', 'pretzelrocks', 'tangiabot', 'supibot',
+    'streamstickers', 'playwithviewers', 'lolrankbot', 'tipeeestreambot', 'donationalerts', 'memealerts',
+    'electricallongboard', 'drapsnatt', 'lurxx',
+    'regressz', 'aliceydra', 'anotherttvviewer', 'streamholics',
+    'mixitupbot', 'firebot',
+    'botbear1110', 'potatbotat', 
+  ];
 
   const STORAGE_KEY = 'glass-chat:settings:v1';
   const BUS_NAME = 'glass-chat';
@@ -178,6 +209,7 @@
 
   global.GlassChat = {
     DEFAULTS,
+    KNOWN_BOTS,
     STORAGE_KEY,
     load,
     sanitize,

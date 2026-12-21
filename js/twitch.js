@@ -85,6 +85,9 @@
       badges: parseBadges(m.tags.badges),
       emotes: parseEmotes(m.tags.emotes),
       firstMessage: m.tags['first-msg'] === '1',
+      // Общий чат (Shared Chat): source-room-id — канал, где сообщение реально написано
+      roomId: m.tags['room-id'] || '',
+      sourceRoomId: m.tags['source-room-id'] || '',
       action,
       text,
       time: Number(m.tags['tmi-sent-ts']) || Date.now(),

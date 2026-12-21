@@ -10,111 +10,133 @@
   const FONTS = ['Manrope', 'Inter', 'Montserrat', 'Nunito', 'Rubik', 'Roboto',
     'Golos Text', 'Comfortaa', 'Unbounded', 'Системный'];
 
+  const ROLE_ROWS = [
+    ['Broadcaster', 'Стример'],
+    ['Moderator', 'Модератор'],
+    ['Vip', 'VIP'],
+    ['Subscriber', 'Подписчик'],
+    ['Viewer', 'Зритель'],
+  ];
+
   const SCHEMA = [
     {
+      id: 'channel',
       title: 'Канал',
+      open: true,
       items: [
-        { key: 'channel', type: 'text', label: 'Twitch-канал', placeholder: 'ник или ссылка на канал' },
+        { key: 'channel', type: 'text', label: 'Канал', placeholder: 'ник или ссылка на Twitch' },
+        {
+          key: 'onlyOwnChat', type: 'toggle', label: 'Общий чат: только мой канал',
+          hint: 'Во время общего чата (Shared Chat) показываются только сообщения, написанные в вашем чате. Сообщения из чатов других стримеров скрываются.',
+        },
       ],
     },
     {
+      id: 'text',
       title: 'Текст и размер',
       items: [
         { key: 'fontSize', type: 'range', label: 'Размер шрифта', min: 50, max: 250, step: 5, unit: '%' },
         { key: 'fontFamily', type: 'select', label: 'Шрифт', options: FONTS.map((f) => [f, f]) },
         {
-          key: 'scaleMode', type: 'select', label: 'Подстройка под источник',
-          options: [['width', 'По ширине источника'], ['height', 'По высоте источника'], ['fixed', 'Не масштабировать']],
-          hint: 'Чем больше источник, тем крупнее текст, окошки и аватарки. Количество сообщений зависит от высоты.',
+          key: 'scaleMode', type: 'select', label: 'Подстройка',
+          options: [['width', 'По ширине'], ['height', 'По высоте'], ['fixed', 'Выключена']],
+          hint: 'Чем больше источник, тем крупнее текст, окошки и аватарки. Количество сообщений зависит от высоты источника.',
         },
         {
-          key: 'baseWidth', type: 'range', label: 'Базовая ширина', min: 200, max: 1200, step: 10, unit: 'px',
-          hint: 'При такой ширине источника размер шрифта = 100%.', showIf: (s) => s.scaleMode === 'width',
+          key: 'baseWidth', type: 'range', label: 'Ширина 100%', min: 200, max: 1200, step: 10, unit: 'px',
+          hint: 'При такой ширине источника размер шрифта равен 100%.', showIf: (s) => s.scaleMode === 'width',
         },
         { key: 'textShadow', type: 'toggle', label: 'Тень под текстом' },
       ],
     },
     {
+      id: 'messages',
       title: 'Сообщения',
       items: [
+        { key: 'lifetime', type: 'range', label: 'Показ', min: 0, max: 300, step: 5, unit: ' с', zero: 'всегда' },
         {
-          key: 'lifetime', type: 'range', label: 'Длительность показа', min: 0, max: 300, step: 5, unit: ' с',
-          zero: 'не исчезают',
+          key: 'maxMessages', type: 'range', label: 'Максимум', min: 0, max: 50, step: 1, zero: 'авто',
+          hint: '«Авто» — столько сообщений, сколько помещается по высоте источника.',
         },
         {
-          key: 'maxMessages', type: 'range', label: 'Максимум сообщений', min: 0, max: 50, step: 1,
-          zero: 'авто', hint: '«Авто» — сколько помещается по высоте источника.',
-        },
-        {
-          key: 'direction', type: 'select', label: 'Направление',
-          options: [['up', 'Новые снизу, старые уходят вверх'], ['down', 'Новые сверху, старые уходят вниз']],
+          key: 'direction', type: 'select', label: 'Новые',
+          options: [['up', 'Снизу'], ['down', 'Сверху']],
         },
         { key: 'align', type: 'seg', label: 'Сторона', options: [['left', 'Слева'], ['right', 'Справа']] },
-        { key: 'gap', type: 'range', label: 'Расстояние между сообщениями', min: 0, max: 30, step: 1, unit: ' px' },
-        { key: 'showTime', type: 'toggle', label: 'Показывать время' },
-        { key: 'fadeEdge', type: 'toggle', label: 'Мягкое затухание у края' },
+        { key: 'gap', type: 'range', label: 'Отступ', min: 0, max: 30, step: 1, unit: ' px' },
+        { key: 'showTime', type: 'toggle', label: 'Время' },
+        { key: 'fadeEdge', type: 'toggle', label: 'Затухание у края' },
       ],
     },
     {
+      id: 'anim',
       title: 'Анимации',
       items: [
-        { key: 'animations', type: 'toggle', label: 'Включить анимации' },
+        { key: 'animations', type: 'toggle', label: 'Анимации' },
         {
-          key: 'animStyle', type: 'select', label: 'Стиль появления',
+          key: 'animStyle', type: 'select', label: 'Стиль',
           options: [['slide', 'Выезд сбоку'], ['rise', 'Всплытие'], ['pop', 'Пружинка'], ['blur', 'Из размытия'], ['fade', 'Растворение']],
           showIf: (s) => s.animations,
         },
         {
-          key: 'animSpeed', type: 'range', label: 'Скорость анимаций', min: 25, max: 300, step: 5, unit: '%',
+          key: 'animSpeed', type: 'range', label: 'Скорость', min: 25, max: 300, step: 5, unit: '%',
           showIf: (s) => s.animations,
         },
       ],
     },
     {
-      title: 'Зритель',
+      id: 'roles',
+      title: 'Роли и зрители',
       items: [
+        { key: 'showRole', type: 'toggle', label: 'Плашка роли' },
         { key: 'showAvatars', type: 'toggle', label: 'Аватарки' },
-        { key: 'showRole', type: 'toggle', label: 'Роль зрителя' },
-        { key: 'showViewerRole', type: 'toggle', label: 'Показывать роль у обычных зрителей', showIf: (s) => s.showRole },
         { key: 'useNameColor', type: 'toggle', label: 'Цвет ника из Twitch' },
         { key: 'roleGlow', type: 'toggle', label: 'Подсветка цветом роли' },
+        {
+          type: 'roles', showIf: (s) => s.showRole,
+          hint: 'Свой текст (можно с эмодзи), цвет и видимость плашки для каждой роли. Если подпись пустая, плашка скрывается.',
+        },
+        {
+          key: 'customRoles', type: 'textarea', label: 'Свои роли для зрителей',
+          placeholder: 'ник = Подпись = #цвет\nfriend123 = 🎨 Художник = #ff9f43',
+          hint: 'По одной строке на зрителя: ник = подпись = #цвет (цвет можно не указывать). Своя роль заменяет роль из Twitch.',
+        },
       ],
     },
     {
+      id: 'glass',
       title: 'Стекло',
       items: [
-        { key: 'glassOpacity', type: 'range', label: 'Яркость стекла', min: 0, max: 60, step: 1, unit: '%' },
+        { key: 'glassOpacity', type: 'range', label: 'Яркость', min: 0, max: 60, step: 1, unit: '%' },
         {
           key: 'glassDarken', type: 'range', label: 'Затемнение', min: 0, max: 85, step: 1, unit: '%',
           hint: 'Повышает читаемость на светлых сценах.',
         },
-        { key: 'glassTint', type: 'color', label: 'Оттенок стекла' },
-        { key: 'glassShine', type: 'toggle', label: 'Глянцевый блик' },
         { key: 'borderRadius', type: 'range', label: 'Скругление', min: 0, max: 40, step: 1, unit: ' px' },
+        { key: 'glassTint', type: 'color', label: 'Оттенок' },
+        { key: 'glassShine', type: 'toggle', label: 'Глянцевый блик' },
       ],
     },
     {
-      title: 'Эмоуты и фильтры',
+      id: 'filters',
+      title: 'Боты и фильтры',
       items: [
-        { key: 'showEmotes', type: 'toggle', label: 'Показывать эмоуты' },
-        { key: 'thirdPartyEmotes', type: 'toggle', label: 'Эмоуты 7TV, BTTV, FFZ', showIf: (s) => s.showEmotes },
-        { key: 'hideCommands', type: 'toggle', label: 'Скрывать команды (!команда)' },
-        { key: 'hideLinks', type: 'toggle', label: 'Скрывать ссылки' },
         {
-          key: 'ignoredUsers', type: 'textarea', label: 'Скрытые пользователи',
-          hint: 'Ники через запятую — например, боты.',
+          key: 'hideBots', type: 'toggle', label: 'Скрывать известных ботов',
+          hint: 'Встроенный список: ' + GC.KNOWN_BOTS.join(', '),
         },
-      ],
-    },
-    {
-      title: 'Подписи ролей',
-      collapsed: true,
-      items: [
-        { key: 'labelBroadcaster', type: 'text', label: 'Стример' },
-        { key: 'labelModerator', type: 'text', label: 'Модератор' },
-        { key: 'labelVip', type: 'text', label: 'VIP' },
-        { key: 'labelSubscriber', type: 'text', label: 'Подписчик' },
-        { key: 'labelViewer', type: 'text', label: 'Зритель' },
+        {
+          key: 'hideBotSuffix', type: 'toggle', label: 'Скрывать ники на «…bot»',
+          hint: 'Скрывает ники, которые оканчиваются на «bot»: mychannelbot, sery_bot и т. п.',
+        },
+        {
+          key: 'ignoredUsers', type: 'textarea', label: 'Скрыть ещё', placeholder: 'ники через запятую',
+          hint: 'Например, ваш собственный бот с обычным ником.',
+        },
+        { key: 'hideCommands', type: 'toggle', label: 'Скрывать !команды' },
+        { key: 'hideLinks', type: 'toggle', label: 'Скрывать ссылки' },
+        { key: 'showEmotes', type: 'toggle', label: 'Эмоуты' },
+        { key: 'thirdPartyEmotes', type: 'toggle', label: '7TV / BTTV / FFZ', showIf: (s) => s.showEmotes },
       ],
     },
   ];
@@ -122,16 +144,13 @@
   let S = Object.assign({}, D, GC.readStorage());
   const bus = GC.createBus();
   const controls = document.getElementById('controls');
-  const preview = document.getElementById('preview');
-  const fields = new Map(); // key → { row, input, out, item }
+  const fields = new Map(); // key → { row, item }
 
   /* ---------------- Отправка настроек ---------------- */
 
   function post(message) {
     message.source = 'glass-chat';
     if (bus) bus.postMessage(message);
-    // превью получает и через BroadcastChannel; postMessage — запасной путь
-    if (!bus && preview.contentWindow) preview.contentWindow.postMessage(message, '*');
   }
 
   let savedTimer = null;
@@ -150,6 +169,10 @@
   }
 
   /* ---------------- Построение формы ---------------- */
+
+  const PANEL_KEY = 'glass-chat:panel-open';
+  let openGroups = null;
+  try { openGroups = JSON.parse(localStorage.getItem(PANEL_KEY)); } catch (e) { openGroups = null; }
 
   function h(tag, attrs, children) {
     const node = document.createElement(tag);
@@ -172,23 +195,59 @@
     input.style.setProperty('--p', p + '%');
   }
 
+  /** Подпись поля + значок «?» с подсказкой. */
+  function caption(item, id) {
+    const label = h('label', { for: id || '', text: item.label });
+    if (item.hint) label.append(h('span', { class: 'info', title: item.hint, text: '?' }));
+    return label;
+  }
+
+  function toggleInput(key, id, cls) {
+    const input = h('input', { type: 'checkbox', id, role: 'switch' });
+    input.checked = !!S[key];
+    input.addEventListener('change', () => { S[key] = input.checked; commit(); });
+    return h('label', { class: 'switch ' + (cls || ''), for: id }, [input, h('span', { class: 'track' })]);
+  }
+
+  function colorInput(key, id) {
+    const input = h('input', { type: 'color', id });
+    input.value = S[key];
+    input.addEventListener('input', () => { S[key] = input.value; commit(); });
+    return input;
+  }
+
+  function buildRoles(item) {
+    const row = h('div', { class: 'field roles' });
+    if (item.hint) row.append(h('p', { class: 'hint', text: item.hint }));
+    ROLE_ROWS.forEach(([cap, name]) => {
+      const labelKey = 'label' + cap;
+      const text = h('input', { type: 'text', id: 'f-' + labelKey, placeholder: 'без подписи', 'aria-label': name });
+      text.value = S[labelKey];
+      text.addEventListener('input', () => { S[labelKey] = text.value; commit(); });
+      row.append(h('div', { class: 'role-row' }, [
+        h('span', { class: 'role-name', text: name }),
+        text,
+        colorInput('color' + cap, 'f-color' + cap),
+        toggleInput('show' + cap, 'f-show' + cap, 'small'),
+      ]));
+    });
+    fields.set('roles', { row, item });
+    return row;
+  }
+
   function buildField(item) {
+    if (item.type === 'roles') return buildRoles(item);
+
     const id = 'f-' + item.key;
     const row = h('div', { class: 'field type-' + item.type });
     let input;
-    let out = null;
 
     if (item.type === 'toggle') {
-      input = h('input', { type: 'checkbox', id, role: 'switch' });
-      input.checked = !!S[item.key];
-      input.addEventListener('change', () => { S[item.key] = input.checked; commit(); });
-      row.append(h('label', { class: 'switch', for: id }, [
-        h('span', { class: 'switch-label', text: item.label }), input, h('span', { class: 'track' }),
-      ]));
+      row.append(caption(item, id), toggleInput(item.key, id));
     } else if (item.type === 'range') {
       input = h('input', { type: 'range', id, min: item.min, max: item.max, step: item.step });
       input.value = S[item.key];
-      out = h('output', { for: id, text: formatValue(item, S[item.key]) });
+      const out = h('output', { for: id, text: formatValue(item, S[item.key]) });
       fillRange(input);
       input.addEventListener('input', () => {
         S[item.key] = Number(input.value);
@@ -196,13 +255,13 @@
         fillRange(input);
         commit();
       });
-      row.append(h('div', { class: 'field-head' }, [h('label', { for: id, text: item.label }), out]), input);
+      row.append(caption(item, id), input, out);
     } else if (item.type === 'select') {
       input = h('select', { id });
       item.options.forEach(([value, label]) => input.append(h('option', { value, text: label })));
       input.value = S[item.key];
       input.addEventListener('change', () => { S[item.key] = input.value; commit(); });
-      row.append(h('label', { for: id, text: item.label }), input);
+      row.append(caption(item, id), input);
     } else if (item.type === 'seg') {
       input = h('div', { class: 'seg', role: 'group', id });
       item.options.forEach(([value, label]) => {
@@ -215,14 +274,12 @@
         });
         input.append(b);
       });
-      row.append(h('label', { text: item.label }), input);
+      row.append(caption(item), input);
     } else if (item.type === 'color') {
-      input = h('input', { type: 'color', id });
-      input.value = S[item.key];
-      input.addEventListener('input', () => { S[item.key] = input.value; commit(); });
-      row.append(h('label', { class: 'color-row', for: id }, [h('span', { text: item.label }), input]));
+      row.append(caption(item, id), colorInput(item.key, id));
     } else {
-      input = item.type === 'textarea' ? h('textarea', { id, rows: 2 }) : h('input', { type: 'text', id });
+      const area = item.type === 'textarea';
+      input = area ? h('textarea', { id, rows: 2 }) : h('input', { type: 'text', id });
       if (item.placeholder) input.placeholder = item.placeholder;
       input.value = S[item.key];
       input.spellcheck = false;
@@ -230,22 +287,28 @@
         S[item.key] = item.key === 'channel' ? GC.normalizeChannel(input.value) : input.value;
         commit();
       });
-      if (item.key === 'channel') {
-        input.addEventListener('change', () => { input.value = S.channel; });
-      }
-      row.append(h('label', { for: id, text: item.label }), input);
+      if (item.key === 'channel') input.addEventListener('change', () => { input.value = S.channel; });
+      if (area) row.classList.add('stacked');
+      row.append(caption(item, id), input);
     }
 
-    if (item.hint) row.append(h('p', { class: 'hint', text: item.hint }));
-    fields.set(item.key, { row, input, out, item });
+    fields.set(item.key, { row, item });
     return row;
+  }
+
+  function saveOpenState() {
+    const state = {};
+    controls.querySelectorAll('details[data-id]').forEach((d) => { state[d.dataset.id] = d.open; });
+    try { localStorage.setItem(PANEL_KEY, JSON.stringify(state)); } catch (e) { /* noop */ }
   }
 
   function buildForm() {
     controls.innerHTML = '';
+    fields.clear();
     SCHEMA.forEach((group) => {
-      const details = h('details', { class: 'panel group' });
-      details.open = !group.collapsed;
+      const details = h('details', { class: 'panel group', 'data-id': group.id });
+      details.open = openGroups && group.id in openGroups ? openGroups[group.id] : !!group.open;
+      details.addEventListener('toggle', saveOpenState);
       details.append(h('summary', {}, [h('h2', { text: group.title })]));
       const body = h('div', { class: 'group-body' });
       group.items.forEach((item) => body.append(buildField(item)));
@@ -286,31 +349,6 @@
   document.querySelectorAll('[data-copy]').forEach((btn) => {
     btn.addEventListener('click', () => copy(document.getElementById(btn.dataset.copy), btn));
   });
-
-  /* ---------------- Превью ---------------- */
-
-  document.querySelectorAll('#previewBg button').forEach((b) => {
-    b.addEventListener('click', () => {
-      document.getElementById('stage').dataset.bg = b.dataset.bg;
-      document.querySelectorAll('#previewBg button').forEach((x) => x.classList.toggle('active', x === b));
-    });
-  });
-
-  preview.addEventListener('load', () => {
-    preview.contentWindow.postMessage({ source: 'glass-chat', type: 'settings', settings: S }, '*');
-  });
-
-  const frame = document.getElementById('previewFrame');
-  const sizeBadge = document.getElementById('sizeBadge');
-  let badgeTimer = null;
-  if ('ResizeObserver' in window) {
-    new ResizeObserver(() => {
-      sizeBadge.textContent = Math.round(frame.clientWidth) + ' × ' + Math.round(frame.clientHeight);
-      sizeBadge.classList.add('visible');
-      clearTimeout(badgeTimer);
-      badgeTimer = setTimeout(() => sizeBadge.classList.remove('visible'), 1200);
-    }).observe(frame);
-  }
 
   /* ---------------- Кнопки ---------------- */
 

@@ -28,19 +28,36 @@
 
   /* ---------------- Роли ---------------- */
 
+  // key — класс сообщения, badges — бейджи Twitch, cap — суффикс ключей настроек
   const ROLES = [
-    { key: 'broadcaster', badges: ['broadcaster'], label: 'labelBroadcaster' },
-    { key: 'moderator', badges: ['moderator', 'lead_moderator'], label: 'labelModerator' },
-    { key: 'vip', badges: ['vip'], label: 'labelVip' },
-    { key: 'subscriber', badges: ['founder', 'subscriber'], label: 'labelSubscriber' },
+    { key: 'broadcaster', badges: ['broadcaster'], cap: 'Broadcaster' },
+    { key: 'moderator', badges: ['moderator', 'lead_moderator'], cap: 'Moderator' },
+    { key: 'vip', badges: ['vip'], cap: 'Vip' },
+    { key: 'subscriber', badges: ['founder', 'subscriber'], cap: 'Subscriber' },
+    { key: 'viewer', badges: [], cap: 'Viewer' },
   ];
 
-  function detectRole(badges) {
-    badges = badges || {};
-    for (const role of ROLES) {
-      if (role.badges.some((b) => b in badges)) return { key: role.key, label: S[role.label] };
-    }
-    return { key: 'viewer', label: S.labelViewer };
+  /** «ник = Подпись = #цвет» по строкам → Map(login → {label, color}) */
+  let customRoles = new Map();
+
+  function parseCustomRoles(text) {
+    const map = new Map();
+    String(text || '').split(/\r?\n/).forEach((line) => {
+      const parts = line.split(/\s*[=|]\s*/).map((x) => x.trim());
+      const login = (parts[0] || '').replace(/^@/, '').toLowerCase();
+      if (!login || !parts[1]) return;
+      const color = /^#?[0-9a-f]{3}([0-9a-f]{3})?$/i.test(parts[2] || '') ? parts[2] : '';
+      map.set(login, { label: parts[1], color: color && (color[0] === '#' ? color : '#' + color) });
+    });
+    return map;
+  }
+
+  function detectRole(msg) {
+    const custom = customRoles.get(String(msg.login).toLowerCase());
+    if (custom) return { key: 'custom', label: custom.label, color: custom.color, labelKey: '' };
+    const badges = msg.badges || {};
+    const role = ROLES.find((r) => r.badges.some((b) => b in badges)) || ROLES[ROLES.length - 1];
+    return { key: role.key, label: S['label' + role.cap], labelKey: 'label' + role.cap };
   }
 
   /* ---------------- Цвета ---------------- */
@@ -125,7 +142,11 @@
     cls.toggle('align-right', S.align === 'right');
     cls.toggle('no-avatars', !S.showAvatars);
     cls.toggle('no-role', !S.showRole);
-    cls.toggle('no-viewer-role', !S.showViewerRole);
+    ROLES.forEach((r) => {
+      style.setProperty('--role-' + r.key, hexToRgb(S['color' + r.cap]).join(', '));
+      cls.toggle('hide-role-' + r.key, !S['show' + r.cap]);
+    });
+    customRoles = parseCustomRoles(S.customRoles);
     cls.toggle('no-name-color', !S.useNameColor);
     cls.toggle('no-glow', !S.roleGlow);
     cls.toggle('no-shine', !S.glassShine);
@@ -136,7 +157,7 @@
     // Подписи ролей могли поменяться — обновляем уже показанные сообщения
     messages.forEach((m) => {
       const chip = m.el.querySelector('.role');
-      if (chip) chip.textContent = S[chip.dataset.label] || chip.textContent;
+      if (chip && chip.dataset.label) chip.textContent = S[chip.dataset.label] || chip.textContent;
     });
 
     updateScale();
@@ -283,14 +304,13 @@
   }
 
   function buildMessage(msg) {
-    const role = detectRole(msg.badges);
-    const roleLabelKey = role.key === 'viewer' ? 'labelViewer'
-      : ROLES.find((r) => r.key === role.key).label;
+    const role = detectRole(msg);
     const color = readableColor(msg.color || hashColor(msg.login));
 
     const wrap = el('div', 'msg role-' + role.key + (msg.action ? ' is-action' : ''));
     wrap.dataset.id = msg.id;
     wrap.style.setProperty('--name', color);
+    if (role.color) wrap.style.setProperty('--role', hexToRgb(role.color).join(', '));
 
     const card = el('div', 'card');
 
@@ -302,7 +322,8 @@
     const head = el('div', 'head');
     head.append(el('span', 'name', msg.name));
     const chip = el('span', 'role', role.label);
-    chip.dataset.label = roleLabelKey;
+    if (role.labelKey) chip.dataset.label = role.labelKey;
+    if (!role.label) chip.hidden = true;
     head.append(chip);
     head.append(el('span', 'time', formatTime(msg.time)));
 
@@ -464,14 +485,25 @@
 
   /* ---------------- Обработка сообщений ---------------- */
 
-  function ignoredSet() {
-    return new Set(S.ignoredUsers.split(/[\s,;]+/).map((s) => s.trim().toLowerCase()).filter(Boolean));
+  const KNOWN_BOTS = new Set(GC.KNOWN_BOTS);
+
+  function isBot(login) {
+    login = String(login || '').toLowerCase();
+    if (S.hideBots && KNOWN_BOTS.has(login)) return true;
+    if (S.hideBotSuffix && /bot$/.test(login) && login !== S.channel) return true;
+    return S.ignoredUsers.split(/[\s,;]+/).some((n) => n && n.replace(/^@/, '').toLowerCase() === login);
+  }
+
+  /** Сообщение пришло из чужого канала общего чата (Shared Chat). */
+  function isFromOtherChannel(msg) {
+    return !!(msg.sourceRoomId && msg.roomId && msg.sourceRoomId !== msg.roomId);
   }
 
   function shouldSkip(msg) {
     if (!msg || !msg.text) return true;
+    if (S.onlyOwnChat && isFromOtherChannel(msg)) return true;
     if (S.hideCommands && msg.text.trim().startsWith('!')) return true;
-    if (ignoredSet().has(String(msg.login).toLowerCase())) return true;
+    if (isBot(msg.login)) return true;
     return false;
   }
 

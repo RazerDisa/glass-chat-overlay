@@ -248,7 +248,12 @@ body {
 }
 
 .no-role .role,
-.no-viewer-role .role-viewer .role { display: none; }
+.hide-role-broadcaster .role-broadcaster .role,
+.hide-role-moderator .role-moderator .role,
+.hide-role-vip .role-vip .role,
+.hide-role-subscriber .role-subscriber .role,
+.hide-role-viewer .role-viewer .role,
+.role[hidden] { display: none; }
 
 .time {
   display: none;
