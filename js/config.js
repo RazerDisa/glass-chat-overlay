@@ -37,7 +37,7 @@
 
     // Стекло
     glassOpacity: 16,       // %
-    glassDarken: 25,        // %
+    glassDarken: 40,        // %
     glassTint: '#ffffff',
     glassShine: true,
     borderRadius: 18,       // px при 100% масштабе
