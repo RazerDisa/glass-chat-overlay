@@ -163,6 +163,8 @@
     cls.toggle('no-vines', !S.showVines);
     cls.toggle('no-sparkles', !S.showSparkles);
     style.setProperty('--accent-rgb', hexToRgb(S.themeAccent).join(', '));
+    style.setProperty('--clover-glow', (S.cloverGlow / 100).toFixed(2));
+    style.setProperty('--gem-rgb', hexToRgb(S.gemColor).join(', '));
     style.setProperty('--frame-fill', (S.frameFill / 100).toFixed(3));
     if (clover) loadFont('JetBrains Mono');
 

@@ -38,11 +38,16 @@
       items: [
         { key: 'theme', type: 'seg', label: 'Тема', options: [['clover', '🍀 Клевер'], ['glass', 'Стекло']] },
         { key: 'themeAccent', type: 'color', label: 'Цвет неона', showIf: (s) => s.theme === 'clover' },
+        { key: 'gemColor', type: 'color', label: 'Цвет кристаллов', showIf: (s) => s.theme === 'clover' },
         {
           key: 'frameFill', type: 'range', label: 'Заливка', min: 0, max: 100, step: 1, unit: '%',
           hint: 'Плотность тёмного фона внутри рамки.', showIf: (s) => s.theme === 'clover',
         },
         { key: 'showClover', type: 'toggle', label: 'Клевер над окошком', showIf: (s) => s.theme === 'clover' },
+        {
+          key: 'cloverGlow', type: 'range', label: 'Свечение клевера', min: 0, max: 100, step: 5, unit: '%',
+          showIf: (s) => s.theme === 'clover' && s.showClover,
+        },
         { key: 'showVines', type: 'toggle', label: 'Веточки по углам', showIf: (s) => s.theme === 'clover' },
         { key: 'showSparkles', type: 'toggle', label: 'Мерцающие звёздочки', showIf: (s) => s.theme === 'clover' },
       ],

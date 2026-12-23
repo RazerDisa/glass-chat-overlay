@@ -11,8 +11,10 @@
     // Тема оформления
     theme: 'clover',        // clover — неоновая рамка с клевером, glass — стекло
     themeAccent: '#7cff8a', // цвет неона
+    gemColor: '#5ccf84',    // цвет кристаллов клевера
     frameFill: 85,          // %, плотность тёмной заливки рамки
     showClover: true,       // клевер над окошком
+    cloverGlow: 30,         // %, свечение клевера
     showVines: true,        // веточки с листиками по углам
     showSparkles: true,     // мерцающие звёздочки
 

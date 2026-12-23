@@ -9,123 +9,196 @@
   <link rel="stylesheet" href="css/overlay.css">
 </head>
 <body>
-  <!-- Графика темы «Клевер». Цвет берётся из currentColor (цвет неона),
-       объём и текстура — полупрозрачными белыми и тёмными слоями поверх. -->
+  <!-- Графика темы «Клевер»: клевер — гранёный кристалл в золотой оправе,
+       веточки — золотая филигрань с жемчугом и росой. Цвет кристалла — currentColor (цвет темы). -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
-      <!-- Объём листика клевера: светлый центр, тень к краям -->
-      <radialGradient id="gc-leaf-shade" gradientUnits="userSpaceOnUse" cx="50" cy="40" r="30">
-        <stop offset="0" stop-color="#fff" stop-opacity=".38"/>
-        <stop offset=".45" stop-color="#fff" stop-opacity=".08"/>
-        <stop offset=".8" stop-color="#000" stop-opacity=".12"/>
-        <stop offset="1" stop-color="#000" stop-opacity=".4"/>
-      </radialGradient>
-      <!-- Объём листика веточки -->
-      <linearGradient id="gc-vleaf-shade" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#fff" stop-opacity=".45"/>
-        <stop offset=".5" stop-color="#fff" stop-opacity="0"/>
-        <stop offset="1" stop-color="#000" stop-opacity=".4"/>
+      <!-- Золото -->
+      <linearGradient id="gc-gold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#fff6cc"/>
+        <stop offset=".3" stop-color="#f3cb6a"/>
+        <stop offset=".6" stop-color="#c38a2b"/>
+        <stop offset=".82" stop-color="#ffe9a3"/>
+        <stop offset="1" stop-color="#93621b"/>
       </linearGradient>
+      <linearGradient id="gc-gold-v" gradientUnits="userSpaceOnUse" x1="0" y1="90" x2="140" y2="0">
+        <stop offset="0" stop-color="#b37a24"/>
+        <stop offset=".25" stop-color="#ffe7a0"/>
+        <stop offset=".5" stop-color="#d9a23f"/>
+        <stop offset=".75" stop-color="#fff2c0"/>
+        <stop offset="1" stop-color="#c38a2b"/>
+      </linearGradient>
+      <linearGradient id="gc-gold-c" gradientUnits="userSpaceOnUse" x1="50" y1="55" x2="85" y2="105">
+        <stop offset="0" stop-color="#fff2c0"/>
+        <stop offset=".45" stop-color="#e8b64e"/>
+        <stop offset=".8" stop-color="#fff0b0"/>
+        <stop offset="1" stop-color="#c38a2b"/>
+      </linearGradient>
+      <radialGradient id="gc-gold-r" cx=".35" cy=".35" r=".75">
+        <stop offset="0" stop-color="#fffbe6"/>
+        <stop offset=".45" stop-color="#f0c35c"/>
+        <stop offset="1" stop-color="#8f5f19"/>
+      </radialGradient>
+      <!-- Жемчуг -->
+      <radialGradient id="gc-pearl" cx=".35" cy=".3" r=".8">
+        <stop offset="0" stop-color="#ffffff"/>
+        <stop offset=".5" stop-color="#f6eaf3"/>
+        <stop offset="1" stop-color="#b9a3bd"/>
+      </radialGradient>
+      <clipPath id="gc-heart-clip"><path d="M50 47C50 47 25 37 25 21C25 10 36 5 43.5 11C46.5 13.5 48.5 16.5 50 20C51.5 16.5 53.5 13.5 56.5 11C64 5 75 10 75 21C75 37 50 47 50 47Z"/></clipPath>
 
-      <!-- Листик клевера (сердечко остриём к центру) -->
-      <symbol id="gc-clover-leaf" viewBox="0 0 100 100">
+      <!-- Листик-кристалл в золотой оправе -->
+      <symbol id="gc-gem-leaf" viewBox="0 0 100 100" overflow="visible">
         <path d="M50 47C50 47 25 37 25 21C25 10 36 5 43.5 11C46.5 13.5 48.5 16.5 50 20C51.5 16.5 53.5 13.5 56.5 11C64 5 75 10 75 21C75 37 50 47 50 47Z"/>
-        <path d="M50 47C50 47 25 37 25 21C25 10 36 5 43.5 11C46.5 13.5 48.5 16.5 50 20C51.5 16.5 53.5 13.5 56.5 11C64 5 75 10 75 21C75 37 50 47 50 47Z" fill="url(#gc-leaf-shade)"/>
-        <!-- светлая «галочка», как на настоящем клевере -->
-        <path d="M34 25Q42 33 50 35Q58 33 66 25" fill="none" stroke="#fff" stroke-opacity=".32" stroke-width="3.2" stroke-linecap="round"/>
-        <!-- прожилки -->
-        <g fill="none" stroke="#00200a" stroke-opacity=".45" stroke-width="1.2" stroke-linecap="round">
-          <path d="M50 45L50 21"/>
-          <path d="M50 39Q44 35 36 33M50 39Q56 35 64 33"/>
-          <path d="M50 32Q45 27 39 24M50 32Q55 27 61 24"/>
-          <path d="M50 26Q47 21 43 17M50 26Q53 21 57 17"/>
+        <g clip-path="url(#gc-heart-clip)">
+          <polygon points="50.0,37.0 50.0,47.0 38.0,41.0" fill="#fff" fill-opacity="0.29"/>
+          <polygon points="50.0,37.0 38.0,41.0 44.0,34.0" fill="#00230d" fill-opacity="0.14"/>
+          <polygon points="50.0,27.0 50.0,37.0 44.0,34.0" fill="#fff" fill-opacity="0.04"/>
+          <polygon points="50.0,27.0 50.0,37.0 44.0,34.0" fill="#00230d" fill-opacity="0.05"/>
+          <polygon points="44.0,34.0 38.0,41.0 29.0,33.0" fill="#fff" fill-opacity="0.08"/>
+          <polygon points="44.0,34.0 29.0,33.0 39.5,30.0" fill="#00230d" fill-opacity="0.34"/>
+          <polygon points="50.0,27.0 44.0,34.0 39.5,30.0" fill="#fff" fill-opacity="0.34"/>
+          <polygon points="50.0,27.0 44.0,34.0 39.5,30.0" fill="#00230d" fill-opacity="0.21"/>
+          <polygon points="39.5,30.0 29.0,33.0 25.0,22.0" fill="#fff" fill-opacity="0.20"/>
+          <polygon points="39.5,30.0 25.0,22.0 37.5,24.5" fill="#00230d" fill-opacity="0.14"/>
+          <polygon points="50.0,27.0 39.5,30.0 37.5,24.5" fill="#fff" fill-opacity="0.18"/>
+          <polygon points="50.0,27.0 39.5,30.0 37.5,24.5" fill="#00230d" fill-opacity="0.03"/>
+          <polygon points="37.5,24.5 25.0,22.0 27.0,13.0" fill="#fff" fill-opacity="0.03"/>
+          <polygon points="37.5,24.5 27.0,13.0 38.5,20.0" fill="#00230d" fill-opacity="0.46"/>
+          <polygon points="50.0,27.0 37.5,24.5 38.5,20.0" fill="#fff" fill-opacity="0.50"/>
+          <polygon points="50.0,27.0 37.5,24.5 38.5,20.0" fill="#00230d" fill-opacity="0.30"/>
+          <polygon points="38.5,20.0 27.0,13.0 34.0,8.0" fill="#fff" fill-opacity="0.24"/>
+          <polygon points="38.5,20.0 34.0,8.0 42.0,17.5" fill="#00230d" fill-opacity="0.16"/>
+          <polygon points="50.0,27.0 38.5,20.0 42.0,17.5" fill="#fff" fill-opacity="0.06"/>
+          <polygon points="50.0,27.0 38.5,20.0 42.0,17.5" fill="#00230d" fill-opacity="0.06"/>
+          <polygon points="42.0,17.5 34.0,8.0 42.0,9.5" fill="#fff" fill-opacity="0.13"/>
+          <polygon points="42.0,17.5 42.0,9.5 46.0,18.2" fill="#00230d" fill-opacity="0.26"/>
+          <polygon points="50.0,27.0 42.0,17.5 46.0,18.2" fill="#fff" fill-opacity="0.30"/>
+          <polygon points="50.0,27.0 42.0,17.5 46.0,18.2" fill="#00230d" fill-opacity="0.14"/>
+          <polygon points="46.0,18.2 42.0,9.5 50.0,20.0" fill="#fff" fill-opacity="0.35"/>
+          <polygon points="46.0,18.2 50.0,20.0 50.0,23.5" fill="#00230d" fill-opacity="0.14"/>
+          <polygon points="50.0,27.0 46.0,18.2 50.0,23.5" fill="#fff" fill-opacity="0.14"/>
+          <polygon points="50.0,23.5 50.0,20.0 58.0,9.5" fill="#fff" fill-opacity="0.04"/>
+          <polygon points="50.0,23.5 58.0,9.5 54.0,18.2" fill="#00230d" fill-opacity="0.42"/>
+          <polygon points="50.0,27.0 50.0,23.5 54.0,18.2" fill="#fff" fill-opacity="0.38"/>
+          <polygon points="50.0,27.0 50.0,23.5 54.0,18.2" fill="#00230d" fill-opacity="0.27"/>
+          <polygon points="54.0,18.2 58.0,9.5 66.0,8.0" fill="#fff" fill-opacity="0.21"/>
+          <polygon points="54.0,18.2 66.0,8.0 58.0,17.5" fill="#00230d" fill-opacity="0.14"/>
+          <polygon points="50.0,27.0 54.0,18.2 58.0,17.5" fill="#fff" fill-opacity="0.02"/>
+          <polygon points="50.0,27.0 54.0,18.2 58.0,17.5" fill="#00230d" fill-opacity="0.05"/>
+          <polygon points="58.0,17.5 66.0,8.0 73.0,13.0" fill="#fff" fill-opacity="0.10"/>
+          <polygon points="58.0,17.5 73.0,13.0 61.5,20.0" fill="#00230d" fill-opacity="0.32"/>
+          <polygon points="50.0,27.0 58.0,17.5 61.5,20.0" fill="#fff" fill-opacity="0.24"/>
+          <polygon points="50.0,27.0 58.0,17.5 61.5,20.0" fill="#00230d" fill-opacity="0.19"/>
+          <polygon points="61.5,20.0 73.0,13.0 75.0,22.0" fill="#fff" fill-opacity="0.27"/>
+          <polygon points="61.5,20.0 75.0,22.0 62.5,24.5" fill="#00230d" fill-opacity="0.14"/>
+          <polygon points="50.0,27.0 61.5,20.0 62.5,24.5" fill="#fff" fill-opacity="0.10"/>
+          <polygon points="50.0,27.0 61.5,20.0 62.5,24.5" fill="#00230d" fill-opacity="0.03"/>
+          <polygon points="62.5,24.5 75.0,22.0 71.0,33.0" fill="#fff" fill-opacity="0.01"/>
+          <polygon points="62.5,24.5 71.0,33.0 60.5,30.0" fill="#00230d" fill-opacity="0.50"/>
+          <polygon points="50.0,27.0 62.5,24.5 60.5,30.0" fill="#fff" fill-opacity="0.42"/>
+          <polygon points="50.0,27.0 62.5,24.5 60.5,30.0" fill="#00230d" fill-opacity="0.34"/>
+          <polygon points="60.5,30.0 71.0,33.0 62.0,41.0" fill="#fff" fill-opacity="0.17"/>
+          <polygon points="60.5,30.0 62.0,41.0 56.0,34.0" fill="#00230d" fill-opacity="0.16"/>
+          <polygon points="50.0,27.0 60.5,30.0 56.0,34.0" fill="#fff" fill-opacity="0.12"/>
+          <polygon points="50.0,27.0 60.5,30.0 56.0,34.0" fill="#00230d" fill-opacity="0.06"/>
+          <polygon points="56.0,34.0 62.0,41.0 50.0,47.0" fill="#fff" fill-opacity="0.07"/>
+          <polygon points="56.0,34.0 50.0,47.0 50.0,37.0" fill="#00230d" fill-opacity="0.36"/>
+          <polygon points="50.0,27.0 56.0,34.0 50.0,37.0" fill="#fff" fill-opacity="0.28"/>
+          <polygon points="50.0,27.0 56.0,34.0 50.0,37.0" fill="#00230d" fill-opacity="0.22"/>
+          <path d="M50 27L50.0 37.0 M50 27L44.0 34.0 M50 27L39.5 30.0 M50 27L37.5 24.5 M50 27L38.5 20.0 M50 27L42.0 17.5 M50 27L46.0 18.2 M50 27L50.0 23.5 M50 27L54.0 18.2 M50 27L58.0 17.5 M50 27L61.5 20.0 M50 27L62.5 24.5 M50 27L60.5 30.0 M50 27L56.0 34.0 M50.0 37.0L44.0 34.0L39.5 30.0L37.5 24.5L38.5 20.0L42.0 17.5L46.0 18.2L50.0 23.5L54.0 18.2L58.0 17.5L61.5 20.0L62.5 24.5L60.5 30.0L56.0 34.0Z" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width=".7"/>
+          <path d="M30 14L38 9L40 16L33 22Z" fill="#fff" fill-opacity=".55"/>
         </g>
-        <!-- блик и контур -->
-        <path d="M30 20Q31 13 39 12" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/>
-        <path d="M50 47C50 47 25 37 25 21C25 10 36 5 43.5 11C46.5 13.5 48.5 16.5 50 20C51.5 16.5 53.5 13.5 56.5 11C64 5 75 10 75 21C75 37 50 47 50 47Z" fill="none" stroke="#00200a" stroke-opacity=".5" stroke-width="1.1"/>
+        <path d="M50 47C50 47 25 37 25 21C25 10 36 5 43.5 11C46.5 13.5 48.5 16.5 50 20C51.5 16.5 53.5 13.5 56.5 11C64 5 75 10 75 21C75 37 50 47 50 47Z" fill="none" stroke="url(#gc-gold)" stroke-width="3.4" stroke-linejoin="round"/>
+        <path d="M50 47C50 47 25 37 25 21C25 10 36 5 43.5 11C46.5 13.5 48.5 16.5 50 20C51.5 16.5 53.5 13.5 56.5 11C64 5 75 10 75 21C75 37 50 47 50 47Z" fill="none" stroke="#fff7d6" stroke-opacity=".55" stroke-width=".7" stroke-linejoin="round"/>
       </symbol>
 
-      <!-- Головка клевера из четырёх листиков -->
-      <symbol id="gc-clover-head" viewBox="0 0 100 100">
-        <use href="#gc-clover-leaf"/>
-        <use href="#gc-clover-leaf" transform="rotate(90 50 50)"/>
-        <use href="#gc-clover-leaf" transform="rotate(180 50 50)"/>
-        <use href="#gc-clover-leaf" transform="rotate(270 50 50)"/>
-        <circle cx="50" cy="50" r="3.2" fill="#00200a" fill-opacity=".35"/>
-        <circle cx="49" cy="49" r="1.1" fill="#fff" fill-opacity=".6"/>
+      <!-- Головка клевера: четыре кристалла и золотая серединка -->
+      <symbol id="gc-clover-head" viewBox="0 0 100 100" overflow="visible">
+        <use href="#gc-gem-leaf"/>
+        <use href="#gc-gem-leaf" transform="rotate(90 50 50)"/>
+        <use href="#gc-gem-leaf" transform="rotate(180 50 50)"/>
+        <use href="#gc-gem-leaf" transform="rotate(270 50 50)"/>
+        <circle cx="50" cy="50" r="5.5" fill="url(#gc-gold-r)" stroke="#8f5f19" stroke-width=".6"/>
+        <circle cx="50" cy="50" r="2.4" fill="currentColor"/>
+        <circle cx="49.2" cy="49.2" r=".9" fill="#fff"/>
       </symbol>
 
-      <!-- Большой клевер со стебельком -->
-      <symbol id="gc-clover" viewBox="0 0 100 100">
-        <path d="M51 53Q56 74 70 95" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
-        <path d="M50.5 56Q55 74 67 92" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.4" stroke-linecap="round"/>
-        <path d="M53 62Q55 74 70 95" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="1.2" stroke-linecap="round"/>
+      <!-- Золотой листик -->
+      <symbol id="gc-gleaf" viewBox="0 0 24 10" overflow="visible">
+        <path d="M0 5C5 .2 15 .2 24 5C15 9.8 5 9.8 0 5Z" fill="url(#gc-gold)"/>
+        <path d="M1 5L23 5" stroke="#8a5a14" stroke-opacity=".7" stroke-width=".7"/>
+        <path d="M7 5L10 2.6M12 5L15 2.8M7 5L10 7.4M12 5L15 7.2" stroke="#8a5a14" stroke-opacity=".45" stroke-width=".5"/>
+        <path d="M3 3.8Q8 1.7 13 1.8" fill="none" stroke="#fffbe6" stroke-opacity=".8" stroke-width=".6" stroke-linecap="round"/>
+      </symbol>
+
+      <!-- Жемчужина и капля росы -->
+      <symbol id="gc-pearl-s" viewBox="0 0 10 10" overflow="visible">
+        <circle cx="5" cy="5" r="4.6" fill="url(#gc-pearl)"/>
+        <circle cx="3.5" cy="3.3" r="1.2" fill="#fff"/>
+      </symbol>
+      <symbol id="gc-dew" viewBox="0 0 10 10" overflow="visible">
+        <circle cx="5" cy="5" r="4.5" fill="#fff" fill-opacity=".16" stroke="#fff" stroke-opacity=".7" stroke-width=".5"/>
+        <path d="M2 6.5A3.5 3.5 0 0 0 8 6.5" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width=".6"/>
+        <circle cx="3.4" cy="3.3" r="1.1" fill="#fff"/>
+      </symbol>
+
+      <!-- Большой клевер: золотые листики позади, кристаллы, золотой стебелёк с завитком, роса -->
+      <symbol id="gc-clover" viewBox="0 0 100 100" overflow="visible">
+        <use href="#gc-gleaf" width="30" height="12.5" transform="translate(70 22) rotate(-40)"/>
+        <use href="#gc-gleaf" width="26" height="11" transform="translate(30 22) rotate(-140)"/>
+        <use href="#gc-gleaf" width="24" height="10" transform="translate(74 70) rotate(30)"/>
+        <path d="M53 56Q60 84 70 100C74 106 82 106 84 100C85.5 95 80 92 77 95.5" fill="none" stroke="url(#gc-gold-c)" stroke-width="4" stroke-linecap="round"/>
+        <path d="M54 60Q60 84 68.5 97" fill="none" stroke="#fff6d0" stroke-opacity=".75" stroke-width="1.1" stroke-linecap="round"/>
         <use href="#gc-clover-head"/>
+        <use href="#gc-dew" x="62" y="20" width="7" height="7"/>
+        <use href="#gc-dew" x="24" y="58" width="5" height="5"/>
       </symbol>
 
-      <!-- Листик веточки -->
-      <symbol id="gc-vleaf" viewBox="0 0 20 10" overflow="visible">
-        <path d="M0 5C4-.5 13-.5 20 5C13 10.5 4 10.5 0 5Z"/>
-        <path d="M0 5C4-.5 13-.5 20 5C13 10.5 4 10.5 0 5Z" fill="url(#gc-vleaf-shade)"/>
-        <g fill="none" stroke="#00200a" stroke-opacity=".5" stroke-width=".6" stroke-linecap="round">
-          <path d="M1 5Q10 4.4 19 5"/>
-          <path d="M6 4.8L8.5 2.4M10 4.7L12.5 2.3M6 5L8.5 7.5M10 5L12.5 7.6M14 4.8L15.5 3.3M14 5L15.5 6.6"/>
-        </g>
-        <path d="M3 3.4Q7 1.6 11 1.7" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width=".7" stroke-linecap="round"/>
-      </symbol>
-
-      <!-- Бутон -->
-      <symbol id="gc-bud" viewBox="0 0 10 10" overflow="visible">
-        <circle cx="5" cy="5" r="4"/>
-        <circle cx="5" cy="5" r="4" fill="url(#gc-vleaf-shade)"/>
-        <circle cx="3.6" cy="3.6" r="1.2" fill="#fff" fill-opacity=".6"/>
-      </symbol>
-
-      <!-- Веточка: основание слева внизу, кончик справа вверху -->
+      <!-- Веточка: основание слева внизу (6,84), кончик справа вверху (134,10) -->
       <symbol id="gc-vine" viewBox="0 0 140 90" overflow="visible">
-        <g fill="none" stroke="currentColor" stroke-linecap="round">
-          <!-- стебель сужается к кончику -->
-          <path d="M6 84C14 62 28 46 50 38" stroke-width="3.2"/>
-          <path d="M50 38C72 30 84 27 96 24" stroke-width="2.4"/>
-          <path d="M96 24C110 20 122 15 134 10" stroke-width="1.6"/>
-          <!-- побеги и усики -->
+        <g fill="none" stroke="url(#gc-gold-v)" stroke-linecap="round">
+          <path d="M6 84C14 62 28 46 50 38" stroke-width="3"/>
+          <path d="M50 38C72 30 84 27 96 24" stroke-width="2.2"/>
+          <path d="M96 24C110 20 122 15 134 10" stroke-width="1.4"/>
+          <!-- завитки-спирали -->
           <path d="M50 38C58 30 60 21 54 13C51 9 46 11 47 15C48 18 51 17 51 15" stroke-width="1.3"/>
           <path d="M96 24C100 16 108 12 114 13C119 14 118 20 114 20C111 20 111 17 113 17" stroke-width="1.1"/>
-          <path d="M26 52C22 46 21 39 24 33" stroke-width="1.3"/>
-          <path d="M72 31C76 36 82 38 88 37" stroke-width="1.1"/>
-          <path d="M128 12C131 15 134 15 137 13C139 11 137 8 135 9" stroke-width=".9"/>
+          <path d="M26 52C20 48 18 41 22 37C25 34 29 37 27 40" stroke-width="1.2"/>
+          <path d="M72 31C76 38 84 40 88 36C90 33 87 31 85 33" stroke-width="1"/>
+          <path d="M12 72C6 70 3 64 6 60C8 58 11 60 10 62" stroke-width="1"/>
+          <path d="M126 13C128 18 133 20 136 17C138 15 136 12 134 13" stroke-width=".8"/>
         </g>
-        <!-- блик по стеблю -->
-        <path d="M7 81C15 61 29 46 50 37.5C72 29.5 84 26.5 96 23.4" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width=".8" stroke-linecap="round"/>
+        <path d="M7 81C15 61 29 46 50 37.5C72 29.5 84 26.5 96 23.4" fill="none" stroke="#fff6d0" stroke-opacity=".6" stroke-width=".6" stroke-linecap="round"/>
 
-        <!-- листики -->
-        <use href="#gc-vleaf" width="15" height="7.5" transform="translate(13 72) rotate(-125)"/>
-        <use href="#gc-vleaf" width="16" height="8" transform="translate(18 62) rotate(-18)"/>
-        <use href="#gc-vleaf" width="14" height="7" transform="translate(33 48) rotate(-150)"/>
-        <use href="#gc-vleaf" width="13" height="6.5" transform="translate(24 36) rotate(-80)"/>
-        <use href="#gc-vleaf" width="16" height="8" transform="translate(62 33) rotate(-35)"/>
-        <use href="#gc-vleaf" width="14" height="7" transform="translate(80 28) rotate(135)"/>
-        <use href="#gc-vleaf" width="12" height="6" transform="translate(86 37) rotate(10)"/>
-        <use href="#gc-vleaf" width="13" height="6.5" transform="translate(110 19) rotate(-28)"/>
-        <use href="#gc-vleaf" width="11" height="5.5" transform="translate(122 15) rotate(150)"/>
+        <!-- золотые листики -->
+        <use href="#gc-gleaf" width="15" height="6.3" transform="translate(16 66) rotate(-115)"/>
+        <use href="#gc-gleaf" width="16" height="6.7" transform="translate(19 61) rotate(-15)"/>
+        <use href="#gc-gleaf" width="14" height="5.8" transform="translate(36 46) rotate(-150)"/>
+        <use href="#gc-gleaf" width="16" height="6.7" transform="translate(62 33) rotate(-35)"/>
+        <use href="#gc-gleaf" width="13" height="5.4" transform="translate(81 28) rotate(140)"/>
+        <use href="#gc-gleaf" width="13" height="5.4" transform="translate(108 20) rotate(-30)"/>
+        <use href="#gc-gleaf" width="11" height="4.6" transform="translate(121 15) rotate(150)"/>
 
-        <!-- маленькие клеверы вместо цветочков -->
-        <use href="#gc-clover-head" x="35" y="19" width="23" height="23"/>
-        <use href="#gc-clover-head" x="44" y="1" width="16" height="16"/>
-        <use href="#gc-clover-head" x="102" y="1" width="19" height="19"/>
-        <use href="#gc-clover-head" x="3" y="49" width="18" height="18"/>
-        <use href="#gc-clover-head" x="123" y="-1" width="13" height="13"/>
+        <!-- гранёные клеверы -->
+        <use href="#gc-clover-head" x="35" y="18" width="23" height="23"/>
+        <use href="#gc-clover-head" x="101" y="0" width="19" height="19"/>
+        <use href="#gc-clover-head" x="1" y="47" width="18" height="18"/>
+        <use href="#gc-clover-head" x="123" y="-3" width="13" height="13"/>
 
-        <!-- бутоны и пыльца -->
-        <use href="#gc-bud" x="20.5" y="27" width="6" height="6"/>
-        <use href="#gc-bud" x="86" y="33.5" width="5" height="5"/>
-        <use href="#gc-bud" x="134" y="5" width="4" height="4"/>
-        <g fill="currentColor" fill-opacity=".75">
-          <circle cx="68" cy="22" r=".9"/>
-          <circle cx="30" cy="60" r=".8"/>
-          <circle cx="90" cy="16" r=".7"/>
-          <circle cx="104" cy="30" r=".8"/>
-        </g>
+        <!-- жемчуг и роса -->
+        <use href="#gc-pearl-s" x="44" y="8.5" width="5" height="5"/>
+        <use href="#gc-pearl-s" x="86" y="31" width="4.4" height="4.4"/>
+        <use href="#gc-pearl-s" x="23" y="35" width="4" height="4"/>
+        <use href="#gc-pearl-s" x="66" y="20" width="3.6" height="3.6"/>
+        <use href="#gc-dew" x="28" y="60" width="4.6" height="4.6"/>
+        <use href="#gc-dew" x="111" y="27" width="4" height="4"/>
+        <use href="#gc-dew" x="77" y="17" width="3.4" height="3.4"/>
+      </symbol>
+
+      <!-- Звёздочка -->
+      <symbol id="gc-sparkle" viewBox="0 0 100 100">
+        <path d="M50 0C53 37 63 47 100 50C63 53 53 63 50 100C47 63 37 53 0 50C37 47 47 37 50 0Z"/>
       </symbol>
     </defs>
   </svg>

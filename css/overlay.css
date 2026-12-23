@@ -336,6 +336,8 @@ body {
 :root {
   --accent-rgb: 124, 255, 138;
   --frame-fill: .85;
+  --gem-rgb: 92, 207, 132;
+  --clover-glow: .3;
 }
 
 /* Элементы темы не видны в теме «Стекло» */
@@ -391,10 +393,10 @@ body {
   width: 4.6em;
   height: 2.95em;
   overflow: visible;
-  color: rgb(var(--accent-rgb));
-  fill: rgb(var(--accent-rgb));
+  color: rgb(var(--gem-rgb));
+  fill: rgb(var(--gem-rgb));
   pointer-events: none;
-  filter: drop-shadow(0 0 .03em rgba(0, 0, 0, .7)) drop-shadow(0 0 .18em rgba(var(--accent-rgb), .6));
+  filter: drop-shadow(0 .02em .03em rgba(0, 0, 0, .75)) drop-shadow(0 0 .2em rgba(255, 214, 120, .45));
 }
 /* четыре угла, как в референсе: одна веточка, отражённая по-разному */
 .vine-tl { left: -.95em; top: -1.6em; }
@@ -410,15 +412,17 @@ body {
   position: absolute;
   z-index: 3;
   left: 50%;
-  top: -1.55em;
-  width: 2em;
-  height: 2em;
+  top: -1.75em;
+  width: 2.3em;
+  height: 2.3em;
   overflow: visible;
-  color: rgb(var(--accent-rgb));
-  fill: rgb(var(--accent-rgb));
+  color: rgb(var(--gem-rgb));
+  fill: rgb(var(--gem-rgb));
   pointer-events: none;
   transform: translateX(-50%) rotate(-8deg);
-  filter: drop-shadow(0 0 .03em rgba(0, 0, 0, .7)) drop-shadow(0 0 .25em rgba(var(--accent-rgb), .9)) drop-shadow(0 0 .6em rgba(var(--accent-rgb), .45));
+  /* сила свечения задаётся ползунком «Свечение клевера» (--clover-glow: 0…1) */
+  filter: drop-shadow(0 .03em .04em rgba(0, 0, 0, .7))
+    drop-shadow(0 0 calc(var(--clover-glow) * .3em) rgba(var(--gem-rgb), calc(var(--clover-glow) * .8)));
   animation: clover-sway 5s ease-in-out infinite;
 }
 .no-clover .clover-top { display: none; }
@@ -433,9 +437,9 @@ body {
   position: absolute;
   z-index: 3;
   overflow: visible;
-  fill: rgb(var(--accent-rgb));
+  fill: #fff4c8;
   pointer-events: none;
-  filter: drop-shadow(0 0 .15em rgba(var(--accent-rgb), .9));
+  filter: drop-shadow(0 0 .15em rgba(255, 214, 120, .95));
   animation: spark-twinkle 3s ease-in-out infinite;
 }
 .no-sparkles .spark { display: none; }
