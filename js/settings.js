@@ -32,6 +32,22 @@
       ],
     },
     {
+      id: 'theme',
+      title: 'Оформление',
+      open: true,
+      items: [
+        { key: 'theme', type: 'seg', label: 'Тема', options: [['clover', '🍀 Клевер'], ['glass', 'Стекло']] },
+        { key: 'themeAccent', type: 'color', label: 'Цвет неона', showIf: (s) => s.theme === 'clover' },
+        {
+          key: 'frameFill', type: 'range', label: 'Заливка', min: 0, max: 100, step: 1, unit: '%',
+          hint: 'Плотность тёмного фона внутри рамки.', showIf: (s) => s.theme === 'clover',
+        },
+        { key: 'showClover', type: 'toggle', label: 'Клевер над окошком', showIf: (s) => s.theme === 'clover' },
+        { key: 'showVines', type: 'toggle', label: 'Веточки по углам', showIf: (s) => s.theme === 'clover' },
+        { key: 'showSparkles', type: 'toggle', label: 'Мерцающие звёздочки', showIf: (s) => s.theme === 'clover' },
+      ],
+    },
+    {
       id: 'text',
       title: 'Текст и размер',
       items: [
@@ -90,8 +106,8 @@
       items: [
         { key: 'showRole', type: 'toggle', label: 'Плашка роли' },
         { key: 'showAvatars', type: 'toggle', label: 'Аватарки' },
-        { key: 'useNameColor', type: 'toggle', label: 'Цвет ника из Twitch' },
-        { key: 'roleGlow', type: 'toggle', label: 'Подсветка цветом роли' },
+        { key: 'useNameColor', type: 'toggle', label: 'Цвет ника из Twitch', hint: 'Выключено — ник цвета темы.' },
+        { key: 'roleGlow', type: 'toggle', label: 'Подсветка цветом роли', showIf: (s) => s.theme === 'glass' },
         {
           type: 'roles', showIf: (s) => s.showRole,
           hint: 'Свой текст (можно с эмодзи), цвет и видимость плашки для каждой роли. Если подпись пустая, плашка скрывается.',
@@ -106,6 +122,7 @@
     {
       id: 'glass',
       title: 'Стекло',
+      showIf: (s) => s.theme === 'glass',
       items: [
         { key: 'glassOpacity', type: 'range', label: 'Яркость', min: 0, max: 60, step: 1, unit: '%' },
         {
@@ -313,6 +330,7 @@
       const body = h('div', { class: 'group-body' });
       group.items.forEach((item) => body.append(buildField(item)));
       details.append(body);
+      if (group.showIf) fields.set('group:' + group.id, { row: details, item: group });
       controls.append(details);
     });
     updateVisibility();

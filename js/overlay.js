@@ -153,6 +153,18 @@
     cls.toggle('no-text-shadow', !S.textShadow);
     cls.toggle('show-time', S.showTime);
     cls.toggle('fade-edge', S.fadeEdge);
+    cls.toggle('no-anim', !S.animations);
+
+    // Тема
+    const clover = S.theme !== 'glass';
+    cls.toggle('theme-clover', clover);
+    cls.toggle('theme-glass', !clover);
+    cls.toggle('no-clover', !S.showClover);
+    cls.toggle('no-vines', !S.showVines);
+    cls.toggle('no-sparkles', !S.showSparkles);
+    style.setProperty('--accent-rgb', hexToRgb(S.themeAccent).join(', '));
+    style.setProperty('--frame-fill', (S.frameFill / 100).toFixed(3));
+    if (clover) loadFont('JetBrains Mono');
 
     // Подписи ролей могли поменяться — обновляем уже показанные сообщения
     messages.forEach((m) => {
@@ -161,6 +173,7 @@
     });
 
     updateScale();
+    messages.forEach((m) => drawFrame(m.el.querySelector('.bubble')));
 
     if (!DEMO) twitch.join(S.channel);
     if (S.thirdPartyEmotes && emotesRoom) ensureEmotes(emotesRoom);
@@ -303,6 +316,89 @@
     return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
   }
 
+  /* ---------------- Тема «Клевер»: рамка и украшения ---------------- */
+
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+
+  function svgUse(className, symbol) {
+    const svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('class', className);
+    svg.setAttribute('aria-hidden', 'true');
+    const use = document.createElementNS(SVG_NS, 'use');
+    use.setAttribute('href', '#' + symbol);
+    use.setAttribute('width', '100%');
+    use.setAttribute('height', '100%');
+    svg.append(use);
+    return svg;
+  }
+
+  function hexPoints(x, y, w, h, c) {
+    const m = y + h / 2;
+    return [
+      [x + c, y], [x + w - c, y], [x + w, m], [x + w - c, y + h], [x + c, y + h], [x, m],
+    ].map((p) => p[0].toFixed(2) + ',' + p[1].toFixed(2)).join(' ');
+  }
+
+  /** Двойная неоновая рамка со скошенными краями точно по размеру окошка. */
+  function drawFrame(bubble) {
+    if (!bubble) return;
+    const svg = bubble.querySelector('.frame');
+    if (!svg) return;
+    const w = bubble.offsetWidth;
+    const h = bubble.offsetHeight;
+    if (!w || !h) return;
+    const em = parseFloat(getComputedStyle(bubble).fontSize) || 16;
+    const c = Math.min(h / 2, em * 0.95);
+    const s1 = Math.max(1, em * 0.09);
+    const s2 = Math.max(0.8, em * 0.05);
+    const d = em * 0.28;
+    const o = s1 / 2;
+    svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+    svg.setAttribute('width', w);
+    svg.setAttribute('height', h);
+    svg.innerHTML =
+      '<polygon class="f-fill" points="' + hexPoints(o, o, w - 2 * o, h - 2 * o, c) + '"/>' +
+      '<polygon class="f-outer" stroke-width="' + s1.toFixed(2) + '" points="' +
+        hexPoints(o, o, w - 2 * o, h - 2 * o, c) + '"/>' +
+      '<polygon class="f-inner" stroke-width="' + s2.toFixed(2) + '" points="' +
+        hexPoints(d * 1.7, d, w - d * 3.4, h - d * 2, c * 0.82) + '"/>';
+  }
+
+  const frameObserver = 'ResizeObserver' in window
+    ? new ResizeObserver((entries) => entries.forEach((e) => drawFrame(e.target)))
+    : null;
+
+  function rand(a, b) {
+    return a + Math.random() * (b - a);
+  }
+
+  // Места для звёздочек вокруг рамки (в % от размера окошка)
+  const SPARK_SPOTS = [[-4, -18, 12, 32], [58, 88, -38, -12], [22, 70, 104, 118], [100, 106, 10, 40]];
+
+  function decorate(bubble) {
+    const frame = document.createElementNS(SVG_NS, 'svg');
+    frame.setAttribute('class', 'frame');
+    frame.setAttribute('aria-hidden', 'true');
+    bubble.append(frame);
+
+    bubble.append(svgUse('vine vine-a', 'gc-vine'), svgUse('vine vine-b', 'gc-vine'));
+    bubble.append(svgUse('clover-top', 'gc-clover'));
+
+    SPARK_SPOTS.forEach(([x1, x2, y1, y2]) => {
+      const sp = svgUse('spark', 'gc-sparkle');
+      const size = rand(0.32, 0.72);
+      sp.style.left = rand(x1, x2) + '%';
+      sp.style.top = rand(y1, y2) + '%';
+      sp.style.width = size + 'em';
+      sp.style.height = size + 'em';
+      sp.style.animationDelay = rand(0, 3).toFixed(2) + 's';
+      sp.style.animationDuration = rand(2.2, 4).toFixed(2) + 's';
+      bubble.append(sp);
+    });
+
+    if (frameObserver) frameObserver.observe(bubble);
+  }
+
   function buildMessage(msg) {
     const role = detectRole(msg);
     const color = readableColor(msg.color || hashColor(msg.login));
@@ -333,6 +429,7 @@
     if (rendered.emoteOnly) text.classList.add('emote-only');
 
     bubble.append(head, text);
+    decorate(bubble);
     card.append(avatar, bubble);
     wrap.append(card);
     return wrap;
@@ -426,6 +523,7 @@
     clearTimeout(item.timer);
 
     const finish = () => {
+      if (frameObserver) frameObserver.unobserve(item.el.querySelector('.bubble'));
       item.el.remove();
       const i = messages.indexOf(item);
       if (i !== -1) messages.splice(i, 1);

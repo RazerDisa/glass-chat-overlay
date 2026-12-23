@@ -8,6 +8,14 @@
   const DEFAULTS = {
     channel: '',
 
+    // Тема оформления
+    theme: 'clover',        // clover — неоновая рамка с клевером, glass — стекло
+    themeAccent: '#7cff8a', // цвет неона
+    frameFill: 85,          // %, плотность тёмной заливки рамки
+    showClover: true,       // клевер над окошком
+    showVines: true,        // веточки с листиками по углам
+    showSparkles: true,     // мерцающие звёздочки
+
     // Текст и масштаб
     fontSize: 100,          // %, множитель размера
     fontFamily: 'Manrope',
@@ -32,7 +40,7 @@
     // Зритель
     showAvatars: true,
     showRole: true,
-    useNameColor: true,
+    useNameColor: false,
     roleGlow: true,
 
     // Стекло

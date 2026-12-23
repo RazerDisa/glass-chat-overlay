@@ -327,3 +327,181 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .avatar img, .status { transition: none; }
 }
+
+/* =====================================================================
+ * Тема «Клевер»: тёмное окошко с двойной неоновой рамкой, веточками,
+ * звёздочками и светящимся клевером.
+ * ===================================================================== */
+
+:root {
+  --accent-rgb: 124, 255, 138;
+  --frame-fill: .85;
+}
+
+/* Элементы темы не видны в теме «Стекло» */
+.theme-glass .frame,
+.theme-glass .vine,
+.theme-glass .spark,
+.theme-glass .clover-top { display: none; }
+
+.theme-clover .card {
+  /* место под клевер и веточки, которые выходят за рамку */
+  margin: calc(var(--gap) / 2 + 1.3em) 0 calc(var(--gap) / 2 + .75em);
+  gap: .75em;
+}
+.theme-clover.no-clover.no-vines .card {
+  margin: calc(var(--gap) / 2 + .35em) 0;
+}
+
+.theme-clover .bubble {
+  min-width: 9.5em;
+  padding: .7em 1.55em .72em;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  isolation: isolate;
+}
+.theme-clover .bubble::before,
+.theme-clover .bubble::after { display: none; }
+
+.theme-clover .head,
+.theme-clover .text { position: relative; z-index: 2; }
+
+/* Рамка (SVG рисуется из JS под размер окошка) */
+.frame {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 0;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 0 .22em rgba(var(--accent-rgb), .55));
+}
+.frame .f-fill { fill: rgba(4, 8, 5, var(--frame-fill)); }
+.frame .f-outer { fill: none; stroke: rgba(var(--accent-rgb), .95); stroke-linejoin: miter; }
+.frame .f-inner { fill: none; stroke: rgba(var(--accent-rgb), .55); stroke-linejoin: miter; }
+
+/* Веточки по углам */
+.vine {
+  position: absolute;
+  z-index: 1;
+  width: 5.2em;
+  height: 3.35em;
+  overflow: visible;
+  color: rgb(var(--accent-rgb));
+  fill: rgb(var(--accent-rgb));
+  pointer-events: none;
+  filter: drop-shadow(0 0 .03em rgba(0, 0, 0, .7)) drop-shadow(0 0 .18em rgba(var(--accent-rgb), .6));
+}
+.vine-a { left: -1em; top: -1.75em; }
+.vine-b { right: -1em; bottom: -1.5em; transform: rotate(180deg); }
+.theme-clover .chat { padding-bottom: 1.3em; padding-top: 1em; }
+.theme-clover.dir-down .chat { padding-top: 1.6em; }
+.no-vines .vine { display: none; }
+
+/* Клевер над окошком (вместо луны) */
+.clover-top {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: -1.55em;
+  width: 2em;
+  height: 2em;
+  overflow: visible;
+  color: rgb(var(--accent-rgb));
+  fill: rgb(var(--accent-rgb));
+  pointer-events: none;
+  transform: translateX(-50%) rotate(-8deg);
+  filter: drop-shadow(0 0 .03em rgba(0, 0, 0, .7)) drop-shadow(0 0 .25em rgba(var(--accent-rgb), .9)) drop-shadow(0 0 .6em rgba(var(--accent-rgb), .45));
+  animation: clover-sway 5s ease-in-out infinite;
+}
+.no-clover .clover-top { display: none; }
+
+@keyframes clover-sway {
+  0%, 100% { transform: translateX(-50%) rotate(-8deg) scale(1); }
+  50% { transform: translateX(-50%) rotate(6deg) scale(1.05); }
+}
+
+/* Мерцающие звёздочки */
+.spark {
+  position: absolute;
+  z-index: 3;
+  overflow: visible;
+  fill: rgb(var(--accent-rgb));
+  pointer-events: none;
+  filter: drop-shadow(0 0 .15em rgba(var(--accent-rgb), .9));
+  animation: spark-twinkle 3s ease-in-out infinite;
+}
+.no-sparkles .spark { display: none; }
+
+@keyframes spark-twinkle {
+  0%, 100% { opacity: .2; transform: scale(.55) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(25deg); }
+}
+
+.no-anim .clover-top,
+.no-anim .spark { animation: none; }
+.no-anim .spark { opacity: .8; }
+
+/* Ник и роль в духе референса: моноширинный, разреженный, неоновый */
+.theme-clover .name {
+  font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  font-size: .82em;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: rgb(var(--accent-rgb));
+  text-shadow: 0 0 .35em rgba(var(--accent-rgb), .55);
+}
+.theme-clover:not(.no-name-color) .name {
+  color: var(--name);
+  text-shadow: 0 0 .35em color-mix(in srgb, var(--name) 50%, transparent);
+}
+
+.theme-clover .role {
+  font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  font-size: .56em;
+  letter-spacing: .14em;
+  padding: .2em .65em;
+  border-radius: .25em;
+  color: rgb(var(--role));
+  background: rgba(var(--role), .1);
+  border: 1px solid rgba(var(--role), .8);
+  box-shadow: 0 0 .5em rgba(var(--role), .35), inset 0 0 .4em rgba(var(--role), .15);
+  text-shadow: 0 0 .3em rgba(var(--role), .6);
+}
+
+.theme-clover .text {
+  color: #effff0;
+  text-shadow: 0 .05em .12em rgba(0, 0, 0, .8);
+}
+.theme-clover .time { color: rgb(var(--accent-rgb)); }
+.theme-clover .link { color: rgb(var(--accent-rgb)); text-decoration-color: rgba(var(--accent-rgb), .5); }
+
+/* Аватарка: тёмный круг с двойным неоновым кольцом */
+.theme-clover .avatar {
+  margin-top: .15em;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(var(--accent-rgb), .28), transparent 65%),
+    #050a06;
+  border: .1em solid rgb(var(--accent-rgb));
+  box-shadow:
+    0 0 0 .14em rgba(4, 8, 5, .9),
+    0 0 0 .21em rgba(var(--accent-rgb), .55),
+    0 0 .7em rgba(var(--accent-rgb), .45);
+}
+.theme-clover .avatar .initials {
+  color: rgb(var(--accent-rgb));
+  font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  text-shadow: 0 0 .35em rgba(var(--accent-rgb), .7);
+}
+.theme-clover .avatar::after { display: none; }
+
+.theme-clover .status {
+  background: rgba(4, 8, 5, .85);
+  border-color: rgba(var(--accent-rgb), .7);
+  box-shadow: 0 0 .6em rgba(var(--accent-rgb), .35);
+}
