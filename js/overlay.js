@@ -381,7 +381,7 @@
     frame.setAttribute('aria-hidden', 'true');
     bubble.append(frame);
 
-    bubble.append(svgUse('vine vine-a', 'gc-vine'), svgUse('vine vine-b', 'gc-vine'));
+    ['tl', 'tr', 'bl', 'br'].forEach((corner) => bubble.append(svgUse('vine vine-' + corner, 'gc-vine')));
     bubble.append(svgUse('clover-top', 'gc-clover'));
 
     SPARK_SPOTS.forEach(([x1, x2, y1, y2]) => {

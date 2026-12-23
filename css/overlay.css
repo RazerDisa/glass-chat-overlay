@@ -346,7 +346,7 @@ body {
 
 .theme-clover .card {
   /* место под клевер и веточки, которые выходят за рамку */
-  margin: calc(var(--gap) / 2 + 1.3em) 0 calc(var(--gap) / 2 + .75em);
+  margin: calc(var(--gap) / 2 + 1.5em) 0 calc(var(--gap) / 2 + 1.25em);
   gap: .75em;
 }
 .theme-clover.no-clover.no-vines .card {
@@ -354,7 +354,7 @@ body {
 }
 
 .theme-clover .bubble {
-  min-width: 9.5em;
+  min-width: 11.5em;
   padding: .7em 1.55em .72em;
   border: 0;
   border-radius: 0;
@@ -388,17 +388,20 @@ body {
 .vine {
   position: absolute;
   z-index: 1;
-  width: 5.2em;
-  height: 3.35em;
+  width: 4.6em;
+  height: 2.95em;
   overflow: visible;
   color: rgb(var(--accent-rgb));
   fill: rgb(var(--accent-rgb));
   pointer-events: none;
   filter: drop-shadow(0 0 .03em rgba(0, 0, 0, .7)) drop-shadow(0 0 .18em rgba(var(--accent-rgb), .6));
 }
-.vine-a { left: -1em; top: -1.75em; }
-.vine-b { right: -1em; bottom: -1.5em; transform: rotate(180deg); }
-.theme-clover .chat { padding-bottom: 1.3em; padding-top: 1em; }
+/* четыре угла, как в референсе: одна веточка, отражённая по-разному */
+.vine-tl { left: -.95em; top: -1.6em; }
+.vine-tr { right: -.95em; top: -1.6em; transform: scaleX(-1); }
+.vine-bl { left: -.95em; bottom: -1.6em; transform: scaleY(-1); }
+.vine-br { right: -.95em; bottom: -1.6em; transform: rotate(180deg); }
+.theme-clover .chat { padding-bottom: 1.6em; padding-top: 1em; }
 .theme-clover.dir-down .chat { padding-top: 1.6em; }
 .no-vines .vine { display: none; }
 
